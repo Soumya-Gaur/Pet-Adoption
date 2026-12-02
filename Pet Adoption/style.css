@@ -1,183 +1,358 @@
 
-/* Pet Haven CSS */
+/* =====================================
+   PET HAVEN
+   Website Styling
+===================================== */
+
+
+/* General styling */
 
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #fff0f5;
-    color: #513044;
+    background-color: #fff8fb;
+    color: #55364a;
 }
+
 
 /* Header */
 
 header {
-    background-color: #f7c6dc;
-    padding: 20px;
-    text-align: center;
+    background-color: #f9d8e7;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px #ead0dc;
 }
 
-header h1 {
-    color: #8e3565;
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo h1 {
+    color: #923d6d;
+    margin: 0;
+}
+
+.logo-icon {
+    font-size: 30px;
+    color: #b65386;
 }
 
 nav a {
     text-decoration: none;
-    color: #6b2850;
-    margin: 10px;
+    color: #653c56;
+    margin: 12px;
+    font-weight: bold;
 }
 
 nav a:hover {
-    color: #c04f8a;
+    color: #c05b91;
 }
 
 #menuButton {
-    background-color: #d875a5;
+    background-color: #bd6594;
     color: white;
     border: none;
-    padding: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
     cursor: pointer;
 }
 
-/* Sections */
 
-section {
-    padding: 40px;
-    text-align: center;
+/* Hero section */
+
+#home {
+    background: linear-gradient(
+        135deg,
+        #fce3ee,
+        #f8cfe2
+    );
+
+    padding: 70px 10%;
+    text-align: left;
+    min-height: 250px;
 }
 
-h2 {
-    color: #a04475;
+.hero-content {
+    max-width: 600px;
 }
 
-/* Home image */
-
-#home img {
-    width: 250px;
-    max-width: 90%;
-    border-radius: 15px;
+.small-heading {
+    color: #b45a89;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
 }
 
-/* Search and filter */
-
-input,
-select {
-    padding: 10px;
-    margin: 10px;
-    border: 1px solid #e5a6c5;
-    border-radius: 6px;
+#home h2 {
+    color: #87365f;
+    font-size: 42px;
+    margin: 15px 0;
 }
 
-/* Pet cards */
-
-#petGrid,
-.gallery {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+#home p {
+    line-height: 1.8;
+    max-width: 500px;
 }
 
-.pet-card,
-.gallery-card {
-    background-color: white;
-    width: 220px;
-    margin: 15px;
-    padding: 15px;
-    border-radius: 15px;
-    box-shadow: 0 3px 10px #e8b9d0;
+.hero-decoration {
+    margin-top: 25px;
+    color: #b45a89;
+    font-size: 30px;
 }
 
-.pet-card img,
-.gallery-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
+.hero-decoration span {
+    margin-right: 15px;
 }
 
-.pet-card h3,
-.gallery-card h3 {
-    color: #a04475;
-}
 
 /* Buttons */
 
 .button,
 .pet-card button {
-    background-color: #d875a5;
+    display: inline-block;
+    background-color: #bd6594;
     color: white;
     padding: 12px 20px;
     border: none;
-    border-radius: 8px;
+    border-radius: 25px;
     text-decoration: none;
     cursor: pointer;
+    margin-top: 10px;
+    font-size: 14px;
 }
 
 .button:hover,
 .pet-card button:hover {
-    background-color: #a04475;
+    background-color: #913e6b;
 }
+
+
+/* Section headings */
+
+section {
+    padding: 55px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    color: #913e6b;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    line-height: 1.6;
+}
+
+
+/* Search */
+
+.search-area {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#petSearch {
+    width: 300px;
+    max-width: 90%;
+    padding: 13px;
+    border: 1px solid #e7b7ce;
+    border-radius: 25px;
+    outline: none;
+    background-color: white;
+}
+
+#petSearch:focus {
+    border-color: #bd6594;
+}
+
+
+/* JavaScript-created controls */
+
+#petCategory {
+    padding: 12px;
+    margin: 10px;
+    border: 1px solid #e7b7ce;
+    border-radius: 20px;
+    background-color: white;
+}
+
+#sortButton,
+#favouriteButton {
+    margin: 8px;
+}
+
+
+/* Pet cards */
+
+#petGrid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.pet-card {
+    background-color: white;
+    width: 230px;
+    margin: 15px;
+    padding: 18px;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px #efd6e2;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.pet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #e5bfd2;
+}
+
+.pet-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 13px;
+}
+
+.pet-card h3 {
+    color: #923d6d;
+    font-size: 21px;
+}
+
+.pet-card p {
+    color: #76576b;
+    line-height: 1.5;
+}
+
+.pet-card button {
+    margin: 5px;
+    padding: 10px 14px;
+}
+
+
+/* Empty search message */
+
+#emptyPets {
+    text-align: center;
+    color: #a04475;
+    font-weight: bold;
+}
+
 
 /* Adoption form */
 
+#apply {
+    background-color: #fce8f1;
+}
+
 form {
     background-color: white;
-    width: 300px;
+    max-width: 400px;
     margin: auto;
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 3px 10px #e8b9d0;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px #efd6e2;
 }
 
 label {
     display: block;
     text-align: left;
-    margin-top: 15px;
+    margin-top: 18px;
+    color: #754b65;
+    font-weight: bold;
 }
 
 form input,
 form select {
     width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #e7b7ce;
+    border-radius: 8px;
     box-sizing: border-box;
+    background-color: #fffafd;
 }
 
-/* Message */
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #bd6594;
+}
+
+form button {
+    width: 100%;
+    margin-top: 25px;
+}
+
+
+/* Application message */
 
 #formMessage {
-    color: #8e3565;
+    text-align: center;
+    color: #923d6d;
     font-weight: bold;
+    margin-top: 20px;
 }
+
 
 /* Footer */
 
 footer {
-    background-color: #f7c6dc;
+    background-color: #eec5d9;
     text-align: center;
-    padding: 20px;
+    padding: 30px;
+    color: #653c56;
 }
 
-/* Mobile layout */
+footer h2 {
+    color: #923d6d;
+}
 
-@media screen and (max-width: 600px) {
+.footer-bottom {
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+
+/* Mobile responsive design */
+
+@media screen and (max-width: 700px) {
 
     header {
-        padding: 15px;
-    }
-
-    nav {
-        display: none;
-    }
-
-    nav.open {
-        display: block;
+        flex-direction: column;
+        gap: 15px;
     }
 
     nav a {
-        display: block;
-        padding: 8px;
+        display: inline-block;
+        margin: 7px;
+        font-size: 14px;
+    }
+
+    #home {
+        padding: 45px 7%;
+    }
+
+    #home h2 {
+        font-size: 32px;
     }
 
     section {
-        padding: 20px;
+        padding: 35px 5%;
+    }
+
+    .pet-card {
+        width: 85%;
+        max-width: 300px;
     }
 
     form {
