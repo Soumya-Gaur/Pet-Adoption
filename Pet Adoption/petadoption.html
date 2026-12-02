@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,7 +12,7 @@
 
 <body>
 
-    <!-- Navigation -->
+    <!-- Navigation bar please check -->
     <header>
         <div class="logo">
             <span class="logo-icon">♡</span>
@@ -31,7 +30,7 @@
     </header>
 
 
-    <!-- Hero Section -->
+    <!-- Section -->
     <section id="home">
 
         <div class="hero-content">
@@ -46,9 +45,7 @@
                 a companion who will fill your life with joy.
             </p>
 
-            <a href="#pets" class="button">
-                Meet Our Pets →
-            </a>
+            <a href="#pets" class="button">Meet Our Pets →</a>
 
         </div>
 
@@ -78,24 +75,24 @@
         </div>
 
         <div class="search-area">
-
             <input
                 type="text"
                 id="petSearch"
                 placeholder="Search by name or breed..."
             >
-
         </div>
 
-        <div id="petGrid">
-            <!-- Pet cards are displayed using JavaScript -->
-        </div>
+        <!-- Pet cards, filter, sort and count are added using JavaScript -->
+        <div id="petGrid"></div>
 
         <p id="emptyPets" hidden>
             No pets found. Try another search.
         </p>
 
     </section>
+
+
+    <!-- Wildlife gallery is added here using JavaScript -->
 
 
     <!-- Adoption Section -->
@@ -117,70 +114,24 @@
         <form id="adoptionForm">
 
             <label for="applicantName">Your Name</label>
-
-            <input
-                type="text"
-                id="applicantName"
-                placeholder="Enter your name"
-                required
-            >
-
+            <input type="text" id="applicantName" placeholder="Enter your name" required>
 
             <label for="applicantAge">Your Age</label>
-
-            <input
-                type="number"
-                id="applicantAge"
-                placeholder="Enter your age"
-                required
-            >
-
+            <input type="number" id="applicantAge" placeholder="Enter your age" min="1" required>
 
             <label for="applicantEmail">Email Address</label>
-
-            <input
-                type="email"
-                id="applicantEmail"
-                placeholder="Enter your email"
-                required
-            >
-
+            <input type="email" id="applicantEmail" placeholder="Enter your email" required>
 
             <label for="applicantPhone">Phone Number</label>
-
-            <input
-                type="tel"
-                id="applicantPhone"
-                placeholder="Enter your phone number"
-                required
-            >
-
+            <input type="tel" id="applicantPhone" placeholder="10-digit phone number" required>
 
             <label for="chosenPet">Choose Your Pet</label>
-
+            <!-- Options are filled using JavaScript -->
             <select id="chosenPet" required>
-
                 <option value="">Select a pet</option>
-
-                <option value="Bruno">Bruno</option>
-                <option value="Coco">Coco</option>
-                <option value="Snowy">Snowy</option>
-
-                <option value="Lunar">Lunar</option>
-                <option value="Mira">Mira</option>
-                <option value="Pearl">Pearl</option>
-                <option value="Toffee">Toffee</option>
-
-                <option value="Biscuit">Biscuit</option>
-                <option value="Pip">Pip</option>
-                <option value="Snowball">Snowball</option>
-
             </select>
 
-
-            <button type="submit" class="button">
-                Submit Application ♡
-            </button>
+            <button type="submit" class="button">Submit Application ♡</button>
 
         </form>
 
@@ -194,18 +145,13 @@
 
         <h2>Pet Haven</h2>
 
-        <p>
-            Every paw deserves a place to call home.
-        </p>
+        <p>Every paw deserves a place to call home.</p>
 
-        <p class="footer-bottom">
-            © 2026 Pet Haven | Made with love
-        </p>
+        <p class="footer-bottom">© 2026 Pet Haven | Made with love</p>
 
     </footer>
 
 
-    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
