@@ -1,11 +1,10 @@
-
 /* =====================================
-   PET HAVEN
-   JavaScript for End-Sem Project
+   PET HAVEN - JavaScript (End-Sem Project)
+    
 ===================================== */
 
 
-// 1. ANIMAL CLASS
+// 1. PARENT CLASS
 
 class Animal {
 
@@ -20,40 +19,45 @@ class Animal {
 }
 
 
-// 2. PET CLASS USING INHERITANCE
+// 2. CHILD CLASS (INHERITANCE)
 
 class Pet extends Animal {
 
     constructor(name, type, breed, age, image) {
         super(name, type, breed, age, image);
+        this.adopted = false;   // only pets can be adopted, wildlife cannot
     }
 
-    displayPet() {
+    displayPet(isFavourite) {
 
-        return "<div class='pet-card'>" +
-            "<img src='" + this.image + "'>" +
-            "<h3>" + this.name + "</h3>" +
-            "<p>" + this.type + "</p>" +
-            "<p>" + this.breed + "</p>" +
-            "<p>" + this.age + "</p>" +
+        let html = "<div class='pet-card'>";
+        html += "<img src='" + this.image + "' alt='" + this.name + "'>";
+        html += "<h3>" + this.name + "</h3>";
+        html += "<p>" + this.type + "</p>";
+        html += "<p>" + this.breed + "</p>";
+        html += "<p>" + this.age + "</p>";
 
-            "<button onclick=\"selectPet('" + this.name + "')\">" +
-            "Adopt " + this.name +
-            "</button>" +
+        if (this.adopted) {
+            html += "<button disabled>Adopted</button>";
+        } else {
+            html += "<button onclick=\"selectPet('" + this.name + "')\">Adopt " + this.name + "</button>";
+        }
 
-            "<button onclick=\"toggleFavourite('" + this.name + "')\">" +
-            "Favourite" +
-            "</button>" +
+        html += "<button onclick=\"toggleFavourite('" + this.name + "')\">";
+        html += isFavourite ? "&#9829; Favourited" : "Add Favourite";
+        html += "</button>";
 
-            "</div>";
+        html += "</div>";
+
+        return html;
     }
 
 }
 
 
-// 3. PET DATA
+// 3. DATA (ARRAY OF OBJECTS)
 
-var pets = [
+const pets = [
 
     new Pet("Bruno", "Dog", "Labrador", "2 years", "bruno.jpg"),
     new Pet("Coco", "Dog", "Dachshund", "1 year", "coco-dachshund.jpg"),
@@ -70,10 +74,7 @@ var pets = [
 
 ];
 
-
-// 4. WILDLIFE FRIENDS
-
-var friends = [
+const friends = [
 
     new Animal("Arctic Fox", "Wildlife", "Fox", "", "arctic-fox-friend.jpg"),
     new Animal("Red Panda", "Wildlife", "Red Panda", "", "red-panda-friend.jpg"),
@@ -83,292 +84,264 @@ var friends = [
 ];
 
 
-// 5. VARIABLES
+// 4. STATE VARIABLES
 
-var favourites = [];
-var showFavourites = false;
-var sortPets = false;
+const favourites = [];
+let showFavourites = false;
+let sortPets = false;
 
 
-// 6. ADD SEARCH CONTROLS USING JAVASCRIPT
+// 5. PAGE ELEMENTS
 
-var petGrid = document.getElementById("petGrid");
+const petGrid = document.getElementById("petGrid");
+const chosenPet = document.getElementById("chosenPet");
 
-var category = document.createElement("select");
+
+// 6. CONTROLS CREATED USING JAVASCRIPT
+
+const category = document.createElement("select");
 category.id = "petCategory";
-
 category.innerHTML =
     "<option value='All'>All Pets</option>" +
     "<option value='Dog'>Dogs</option>" +
     "<option value='Cat'>Cats</option>" +
     "<option value='Rabbit'>Rabbits</option>";
-
 petGrid.before(category);
 
-
-// Sort button
-var sortButton = document.createElement("button");
-sortButton.innerHTML = "Sort A-Z";
+const sortButton = document.createElement("button");
+sortButton.id = "sortButton";
 sortButton.className = "button";
-
+sortButton.innerHTML = "Sort A-Z";
 petGrid.before(sortButton);
 
-
-// Favourite button
-var favouriteButton = document.createElement("button");
-favouriteButton.innerHTML = "Show Favourites";
+const favouriteButton = document.createElement("button");
+favouriteButton.id = "favouriteButton";
 favouriteButton.className = "button";
-
+favouriteButton.innerHTML = "Show Favourites";
 petGrid.before(favouriteButton);
 
-
-// Pet count
-var petCount = document.createElement("p");
+const petCount = document.createElement("p");
 petCount.id = "petCount";
-
 petGrid.after(petCount);
 
 
-// 7. ADD ALL PETS TO THE FORM DROPDOWN
+// 7. FILL FORM DROPDOWN (only pets that are still available)
 
-var chosenPet = document.getElementById("chosenPet");
+function fillDropdown() {
 
-chosenPet.innerHTML = "<option value=''>Select a pet</option>";
+    const current = chosenPet.value;
 
-for (var i = 0; i < pets.length; i++) {
+    chosenPet.innerHTML = "<option value=''>Select a pet</option>";
 
-    var option = document.createElement("option");
+    for (let pet of pets) {
 
-    option.value = pets[i].name;
-    option.text = pets[i].name;
+        if (!pet.adopted) {
+            const option = document.createElement("option");
+            option.value = pet.name;
+            option.text = pet.name + " (" + pet.breed + ")";
+            chosenPet.appendChild(option);
+        }
+    }
 
-    chosenPet.appendChild(option);
-
+    chosenPet.value = current;   // keep selection if still available
 }
 
 
-// 8. DISPLAY PETS
+// 8. DISPLAY PETS (search + filter + sort)
 
 function showPets() {
 
-    var search = document.getElementById("petSearch").value.toLowerCase();
-    var selectedCategory = category.value;
+    const search = document.getElementById("petSearch").value.toLowerCase();
+    const selectedCategory = category.value;
 
-    var output = "";
-    var count = 0;
+    // work on a COPY so the original order is never changed
+    const list = pets.slice();
 
-    for (var i = 0; i < pets.length; i++) {
+    if (sortPets) {
+        list.sort(function (a, b) {
+            return a.name.localeCompare(b.name);
+        });
+    }
 
-        var name = pets[i].name.toLowerCase();
-        var breed = pets[i].breed.toLowerCase();
-        var type = pets[i].type.toLowerCase();
+    let output = "";
+    let count = 0;
 
-        var searchMatch =
-            name.indexOf(search) != -1 ||
-            breed.indexOf(search) != -1 ||
-            type.indexOf(search) != -1;
+    for (let pet of list) {
 
-        var categoryMatch =
-            selectedCategory == "All" ||
-            pets[i].type == selectedCategory;
+        const searchMatch =
+            pet.name.toLowerCase().includes(search) ||
+            pet.breed.toLowerCase().includes(search) ||
+            pet.type.toLowerCase().includes(search);
 
-        var favouriteMatch =
-            showFavourites == false ||
-            favourites.indexOf(pets[i].name) != -1;
+        const categoryMatch =
+            selectedCategory === "All" || pet.type === selectedCategory;
+
+        const isFavourite = favourites.includes(pet.name);
+
+        const favouriteMatch = !showFavourites || isFavourite;
 
         if (searchMatch && categoryMatch && favouriteMatch) {
-
-            output += pets[i].displayPet();
-
+            output += pet.displayPet(isFavourite);
             count++;
         }
     }
 
     petGrid.innerHTML = output;
-
-    petCount.innerHTML = "Pets available: " + count;
-
-    if (count == 0) {
-        document.getElementById("emptyPets").hidden = false;
-    } else {
-        document.getElementById("emptyPets").hidden = true;
-    }
-
+    petCount.innerHTML = "Pets found: " + count;
+    document.getElementById("emptyPets").hidden = count !== 0;
 }
 
 
-// 9. SELECT A PET
+// 9. SELECT A PET FOR ADOPTION
 
 function selectPet(name) {
 
     chosenPet.value = name;
-
     document.getElementById("apply").scrollIntoView();
-
 }
 
 
-// 10. ADD OR REMOVE FAVOURITES
+// 10. ADD / REMOVE FAVOURITE
 
 function toggleFavourite(name) {
 
-    var position = favourites.indexOf(name);
+    const position = favourites.indexOf(name);
 
-    if (position == -1) {
-
+    if (position === -1) {
         favourites.push(name);
-
     } else {
-
         favourites.splice(position, 1);
     }
 
     showPets();
-
 }
 
 
-// 11. SORT PETS ALPHABETICALLY
+// 11. BUTTON EVENTS
 
-sortButton.onclick = function() {
+sortButton.onclick = function () {
 
     sortPets = !sortPets;
-
-    if (sortPets == true) {
-
-        // Arrange pet names in alphabetical order
-        for (var i = 0; i < pets.length; i++) {
-
-            for (var j = i + 1; j < pets.length; j++) {
-
-                if (pets[i].name > pets[j].name) {
-
-                    var temp = pets[i];
-
-                    pets[i] = pets[j];
-                    pets[j] = temp;
-                }
-            }
-        }
-
-        sortButton.innerHTML = "Sorted A-Z";
-
-    } else {
-
-        sortButton.innerHTML = "Sort A-Z";
-    }
+    sortButton.innerHTML = sortPets ? "Show Original Order" : "Sort A-Z";
 
     showPets();
-
 };
 
-
-// 12. SHOW FAVOURITES
-
-favouriteButton.onclick = function() {
+favouriteButton.onclick = function () {
 
     showFavourites = !showFavourites;
-
-    if (showFavourites == true) {
-        favouriteButton.innerHTML = "Show All Pets";
-    } else {
-        favouriteButton.innerHTML = "Show Favourites";
-    }
+    favouriteButton.innerHTML = showFavourites ? "Show All Pets" : "Show Favourites";
 
     showPets();
-
 };
 
-
-// 13. SEARCH AND FILTER EVENTS
-
 document.getElementById("petSearch").onkeyup = showPets;
-
 category.onchange = showPets;
 
 
-// 14. CREATE WILDLIFE GALLERY USING JAVASCRIPT
+// 12. WILDLIFE GALLERY CREATED USING JAVASCRIPT
 
-var gallery = document.createElement("section");
-
+const gallery = document.createElement("section");
 gallery.id = "friends";
-
 gallery.innerHTML =
+    "<div class='section-heading'>" +
     "<h2>Our Wildlife Friends</h2>" +
-    "<p>Wild animals belong in their natural habitats.</p>";
+    "<p>Wild animals belong in their natural habitats. This gallery is for viewing, not adoption.</p>" +
+    "</div>";
 
-var galleryCards = document.createElement("div");
+const galleryCards = document.createElement("div");
+galleryCards.className = "gallery";
 
-galleryCards.style.display = "flex";
-galleryCards.style.flexWrap = "wrap";
-galleryCards.style.justifyContent = "center";
-
-for (var i = 0; i < friends.length; i++) {
-
+for (let animal of friends) {
     galleryCards.innerHTML +=
         "<div class='pet-card'>" +
-        "<img src='" + friends[i].image + "'>" +
-        "<h3>" + friends[i].name + "</h3>" +
+        "<img src='" + animal.image + "' alt='" + animal.name + "'>" +
+        "<h3>" + animal.name + "</h3>" +
         "</div>";
 }
 
 gallery.appendChild(galleryCards);
-
 document.getElementById("apply").before(gallery);
 
 
-// 15. PROMISE FOR APPLICATION PROCESSING
+// 13. PROMISE WITH CALLBACK (can succeed OR fail)
 
 function processApplication(callback) {
 
-    return new Promise(function(resolve, reject) {
+    return new Promise(function (resolve, reject) {
 
-        setTimeout(function() {
+        setTimeout(function () {
 
-            callback();
+            const isSuccess = Math.random() > 0.2;   // 80% success
 
-            resolve("Application processed successfully");
+            if (isSuccess) {
+                callback();   // callback runs only on success
+                resolve("Application processed successfully");
+            } else {
+                reject("Server is busy");
+            }
 
         }, 1500);
 
     });
-
 }
 
 
-// 16. SUBMIT ADOPTION FORM
+// 14. SUBMIT ADOPTION FORM
 
-document.getElementById("adoptionForm").onsubmit = function(event) {
+document.getElementById("adoptionForm").onsubmit = function (event) {
 
     event.preventDefault();
 
-    var name = document.getElementById("applicantName").value;
-    var pet = chosenPet.value;
+    const name = document.getElementById("applicantName").value;
+    const age = Number(document.getElementById("applicantAge").value);
+    const phone = document.getElementById("applicantPhone").value;
+    const petName = chosenPet.value;
 
-    var message = document.getElementById("formMessage");
+    const message = document.getElementById("formMessage");
 
-    message.innerHTML = "Processing your application...";
+    // validation
+    if (age < 18) {
+        message.textContent = "You must be at least 18 years old to adopt a pet.";
+        return;
+    }
 
-    processApplication(function() {
+    if (!/^[0-9]{10}$/.test(phone)) {
+        message.textContent = "Enter a valid 10-digit phone number.";
+        return;
+    }
+
+    message.textContent = "Processing your application...";
+
+    processApplication(function () {
         console.log("Application processing completed");
     })
 
-    .then(function(result) {
+    .then(function (result) {
 
-        message.innerHTML =
-            "Thank you " + name +
-            "! Your application for " + pet +
-            " has been submitted.";
+        // mark pet as adopted
+        for (let pet of pets) {
+            if (pet.name === petName) {
+                pet.adopted = true;
+            }
+        }
+
+        message.textContent =
+            "Thank you " + name + "! Your application for " + petName + " has been submitted.";
+
+        document.getElementById("adoptionForm").reset();
+        fillDropdown();
+        showPets();
 
     })
 
-    .catch(function(error) {
+    .catch(function (error) {
 
-        message.innerHTML = "Something went wrong.";
+        message.textContent = "Could not submit: " + error + ". Please try again.";
 
     })
 
-    .finally(function() {
+    .finally(function () {
 
         console.log("Application process ended");
 
@@ -377,15 +350,15 @@ document.getElementById("adoptionForm").onsubmit = function(event) {
 };
 
 
-// 17. MOBILE MENU
+// 15. MOBILE MENU
 
-document.getElementById("menuButton").onclick = function() {
+document.getElementById("menuButton").onclick = function () {
 
     document.getElementById("mainNav").classList.toggle("open");
-
 };
 
 
-// 18. START WEBSITE
+// 16. START WEBSITE
 
+fillDropdown();
 showPets();
