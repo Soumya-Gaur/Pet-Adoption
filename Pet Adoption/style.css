@@ -1,11 +1,6 @@
-
 /* =====================================
-   PET HAVEN
-   Website Styling
+   PET HAVEN - Website Styling
 ===================================== */
-
-
-/* General styling */
 
 body {
     margin: 0;
@@ -53,7 +48,9 @@ nav a:hover {
     color: #c05b91;
 }
 
+/* Menu button is hidden on desktop, shown on mobile */
 #menuButton {
+    display: none;
     background-color: #bd6594;
     color: white;
     border: none;
@@ -66,12 +63,7 @@ nav a:hover {
 /* Hero section */
 
 #home {
-    background: linear-gradient(
-        135deg,
-        #fce3ee,
-        #f8cfe2
-    );
-
+    background: linear-gradient(135deg, #fce3ee, #f8cfe2);
     padding: 70px 10%;
     text-align: left;
     min-height: 250px;
@@ -131,6 +123,11 @@ nav a:hover {
     background-color: #913e6b;
 }
 
+.pet-card button:disabled {
+    background-color: #c9b3bf;
+    cursor: not-allowed;
+}
+
 
 /* Section headings */
 
@@ -176,7 +173,7 @@ section {
 }
 
 
-/* JavaScript-created controls */
+/* Controls created by JavaScript */
 
 #petCategory {
     padding: 12px;
@@ -191,10 +188,17 @@ section {
     margin: 8px;
 }
 
+#petCount {
+    text-align: center;
+    font-weight: bold;
+    color: #913e6b;
+}
 
-/* Pet cards */
 
-#petGrid {
+/* Pet cards and wildlife gallery */
+
+#petGrid,
+.gallery {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -236,6 +240,17 @@ section {
 .pet-card button {
     margin: 5px;
     padding: 10px 14px;
+}
+
+
+/* Wildlife section (created by JavaScript) */
+
+#friends {
+    background-color: #fff0f6;
+}
+
+#friends .section-heading {
+    text-align: center;
 }
 
 
@@ -323,19 +338,32 @@ footer h2 {
 }
 
 
-/* Mobile responsive design */
+/* Mobile layout */
 
 @media screen and (max-width: 700px) {
 
     header {
-        flex-direction: column;
+        flex-wrap: wrap;
         gap: 15px;
     }
 
-    nav a {
+    #menuButton {
         display: inline-block;
-        margin: 7px;
-        font-size: 14px;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+    }
+
+    nav.open {
+        display: block;
+    }
+
+    nav a {
+        display: block;
+        margin: 0;
+        padding: 10px 0;
     }
 
     #home {
