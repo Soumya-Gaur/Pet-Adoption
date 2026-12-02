@@ -6,137 +6,180 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Pet Haven</title>
+    <title>Pet Haven | Find Your Best Friend</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Header -->
+    <!-- Navigation -->
     <header>
-        <h1>Pet Haven</h1>
+        <div class="logo">
+            <span class="logo-icon">♡</span>
+            <h1>Pet Haven</h1>
+        </div>
 
         <nav id="mainNav">
             <a href="#home">Home</a>
-            <a href="#pets">Pets</a>
+            <a href="#pets">Our Pets</a>
             <a href="#friends">Animal Friends</a>
-            <a href="#apply">Adopt</a>
+            <a href="#apply">Adoption</a>
         </nav>
 
-        <button id="menuButton">Menu</button>
+        <button id="menuButton">☰</button>
     </header>
 
-    <!-- Home -->
+
+    <!-- Hero Section -->
     <section id="home">
 
-        <img src="cute.jpg" alt="Cute animal illustration">
+        <div class="hero-content">
 
-        <h2>Find Your New Best Friend</h2>
+            <p class="small-heading">A LITTLE LOVE GOES A LONG WAY</p>
 
-        <p>
-            Every animal deserves love and care.
-            Meet our adorable friends and find your companion.
-        </p>
+            <h2>Find Your New<br>Best Friend</h2>
 
-        <a href="#pets" class="button">Meet Our Pets</a>
+            <p>
+                Every pet deserves a loving home.
+                Meet our adorable animals and discover
+                a companion who will fill your life with joy.
+            </p>
 
-    </section>
-
-    <!-- Pet Adoption -->
-    <section id="pets">
-
-        <h2>Our Lovely Pets</h2>
-
-        <p>Choose a pet you would love to adopt.</p>
-
-        <input
-            type="text"
-            id="petSearch"
-            placeholder="Search by name or breed"
-        >
-
-        <select id="petType">
-            <option value="All">All Pets</option>
-            <option value="Dog">Dogs</option>
-            <option value="Cat">Cats</option>
-            <option value="Rabbit">Rabbits</option>
-        </select>
-
-        <div id="petGrid"></div>
-
-        <p id="emptyPets" hidden>
-            No pets found.
-        </p>
-
-    </section>
-
-    <!-- Animal Friends Gallery -->
-    <section id="friends">
-
-        <h2>More Animal Friends</h2>
-
-        <p>Some lovely wildlife friends to admire.</p>
-
-        <div class="gallery">
-
-            <div class="gallery-card">
-                <img src="arctic-fox-friend.jpg" alt="Arctic fox">
-                <h3>Arctic Fox</h3>
-            </div>
-
-            <div class="gallery-card">
-                <img src="red-panda-friend.jpg" alt="Red panda">
-                <h3>Red Panda</h3>
-            </div>
-
-            <div class="gallery-card">
-                <img src="squirrel-friend.jpg" alt="Squirrel">
-                <h3>Squirrel</h3>
-            </div>
-
-            <div class="gallery-card">
-                <img src="tiny-owl-friend.jpg" alt="Tiny owl">
-                <h3>Little Owl</h3>
-            </div>
+            <a href="#pets" class="button">
+                Meet Our Pets →
+            </a>
 
         </div>
 
-        <p>
-            Wildlife belongs in safe, natural habitats.
-            This gallery is for viewing, not adoption.
+        <div class="hero-decoration">
+            <span>♡</span>
+            <span>🐾</span>
+            <span>♡</span>
+        </div>
+
+    </section>
+
+
+    <!-- Pets Section -->
+    <section id="pets">
+
+        <div class="section-heading">
+
+            <p class="small-heading">YOUR FUTURE COMPANION</p>
+
+            <h2>Meet Our Lovely Pets</h2>
+
+            <p>
+                These little hearts are waiting for
+                a family to call their own.
+            </p>
+
+        </div>
+
+        <div class="search-area">
+
+            <input
+                type="text"
+                id="petSearch"
+                placeholder="Search by name or breed..."
+            >
+
+        </div>
+
+        <div id="petGrid">
+            <!-- Pet cards are displayed using JavaScript -->
+        </div>
+
+        <p id="emptyPets" hidden>
+            No pets found. Try another search.
         </p>
 
     </section>
 
-    <!-- Adoption Form -->
+
+    <!-- Adoption Section -->
     <section id="apply">
 
-        <h2>Adoption Application</h2>
+        <div class="section-heading">
 
-        <p>Fill in your details to apply for a pet.</p>
+            <p class="small-heading">MAKE A DIFFERENCE</p>
+
+            <h2>Adoption Application</h2>
+
+            <p>
+                A little information helps us get you
+                and your future friend together.
+            </p>
+
+        </div>
 
         <form id="adoptionForm">
 
             <label for="applicantName">Your Name</label>
-            <input type="text" id="applicantName" required>
+
+            <input
+                type="text"
+                id="applicantName"
+                placeholder="Enter your name"
+                required
+            >
+
 
             <label for="applicantAge">Your Age</label>
-            <input type="number" id="applicantAge" required>
 
-            <label for="applicantEmail">Email</label>
-            <input type="email" id="applicantEmail" required>
+            <input
+                type="number"
+                id="applicantAge"
+                placeholder="Enter your age"
+                required
+            >
+
+
+            <label for="applicantEmail">Email Address</label>
+
+            <input
+                type="email"
+                id="applicantEmail"
+                placeholder="Enter your email"
+                required
+            >
+
 
             <label for="applicantPhone">Phone Number</label>
-            <input type="tel" id="applicantPhone" required>
 
-            <label for="chosenPet">Choose a Pet</label>
+            <input
+                type="tel"
+                id="applicantPhone"
+                placeholder="Enter your phone number"
+                required
+            >
+
+
+            <label for="chosenPet">Choose Your Pet</label>
+
             <select id="chosenPet" required>
+
                 <option value="">Select a pet</option>
+
+                <option value="Bruno">Bruno</option>
+                <option value="Coco">Coco</option>
+                <option value="Snowy">Snowy</option>
+
+                <option value="Lunar">Lunar</option>
+                <option value="Mira">Mira</option>
+                <option value="Pearl">Pearl</option>
+                <option value="Toffee">Toffee</option>
+
+                <option value="Biscuit">Biscuit</option>
+                <option value="Pip">Pip</option>
+                <option value="Snowball">Snowball</option>
+
             </select>
 
+
             <button type="submit" class="button">
-                Submit Application
+                Submit Application ♡
             </button>
 
         </form>
@@ -145,11 +188,24 @@
 
     </section>
 
+
     <!-- Footer -->
     <footer>
-        <p>Pet Haven | Give Every Pet a Loving Home</p>
+
+        <h2>Pet Haven</h2>
+
+        <p>
+            Every paw deserves a place to call home.
+        </p>
+
+        <p class="footer-bottom">
+            © 2026 Pet Haven | Made with love
+        </p>
+
     </footer>
 
+
+    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
